@@ -1,0 +1,137 @@
+@use "../foundation/variables" as *;
+@use "../foundation/mixins" as *;
+
+.p-menu {
+  &::before{
+    content: '';
+    width: 100%;
+    height: 60px;
+    display: block;
+    background: url(../images/top/wave_menu_pc.svg) repeat-x center top;
+    position: absolute;
+    top: -59px;
+    right: 0;
+    left: 0;
+    z-index: 1;
+    @include sp{
+      height: 33px;
+      top: -33px;
+      background: url(../images/top/wave_menu_sp.svg) repeat-x center top;
+    }
+  }
+  &::after{
+    content: '';
+    width: 100%;
+    height: 60px;
+    display: block;
+    background: url(../images/top/wave_menu_bottom_pc.svg) repeat-x center bottom;
+    position: absolute;
+    bottom: -59px;
+    right: 0;
+    left: 0;
+    z-index: 1;
+    @include sp{
+      height: 33px;
+      bottom: -33px;
+      background: url(../images/top/wave_menu_bottom_sp.svg) repeat-x center bottom;
+    }
+  }
+  background-color: $color-bg-dark;
+  color: $color-text-light;
+  padding: 150px 80px;
+  position: relative;
+  @include sp {
+    padding: 80px 20px;
+  }
+
+
+  .c-section-header{
+    @include sp {
+      text-align: left;
+      align-items: flex-start;
+    }
+  }
+
+  &__intro {
+    text-align: center;
+    margin-top: 60px;
+    margin-bottom: 90px;
+    color: rgba($color-text-light, 0.88);
+    @include sp {
+      margin: 50px 0;
+      text-align: left;
+      font-size: 16px;
+    }
+  }
+
+  &__list {
+    max-width: 1280px;
+    margin: 0 auto 100px;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    @include sp{
+      gap: 50px;
+      margin: 0 0 60px;
+    }
+  }
+
+  &__action {
+    text-align: center;
+    margin-top: 56px;
+    @include sp{
+      margin-top: 20px;
+    }
+  }
+}
+
+.p-menu-item {
+  display: grid;
+  grid-template-columns: calc(50% - 40px) 1fr;
+  gap: 80px;
+  align-items: center;
+
+  @include sp {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  &__image {
+    border-radius: 6px;
+    border: 4px solid $color-text-light;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+  }
+
+  &__title {
+    font-family: $font-serif;
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.8;
+    letter-spacing: .1em;
+    @include sp{
+      font-size: 20px;
+    }
+  }
+
+  &__price {
+    margin-top: 10px;
+    font-size: 20px;
+
+    .tax {
+      font-size: 15px;
+    }
+  }
+
+  &__desc {
+    margin-top: 10px;
+    font-size: 16px;
+    line-height: 1.6;
+    letter-spacing: .1em;
+  }
+}

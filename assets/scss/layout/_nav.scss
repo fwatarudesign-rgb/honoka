@@ -1,0 +1,135 @@
+@use "../foundation/variables" as *;
+@use "../foundation/mixins" as *;
+
+.l-global-nav {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+
+  @include sp {
+    display: flex;
+    position: fixed;
+    inset: 0;
+    z-index: $z-nav-drawer;
+    background-color: rgba($color-bg-dark, 0.85);
+    color: $color-text-light;
+    flex-direction: column;
+    justify-content: center;
+    gap: 28px;
+    padding: 60px 24px;
+    height: 100%;
+    transition: .5s ease ;
+    transition-property: opacity,backdrop-filter;
+    pointer-events: none;
+    opacity: 0;
+    &.is-open {
+      pointer-events: auto;
+      opacity: 1;
+      backdrop-filter: blur(10px) sepia(1) contrast(120%);
+    }
+  }
+
+  &__sp-logo {
+    display: none;
+
+    @include sp {
+      display: block;
+      position: absolute;
+      top: 12px;
+      left: 18px;
+
+      img {
+        height: 36px;
+        width: auto;
+      }
+    }
+  }
+
+  &__list {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    font-size: 14px;
+    font-weight: 400;
+    font-family: $font-serif;
+
+    @include sp {
+      flex-direction: column;
+      gap: 20px;
+      font-size: 17px;
+      font-family: $font-serif;
+    }
+  }
+
+  &__cta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-family: $font-serif;
+
+    @include sp {
+      flex-direction: column;
+      width: 100%;
+      max-width: 240px;
+      gap: 14px;
+      margin-top: 8px;
+    }
+  }
+}
+
+.c-btn-nav {
+  $root: &;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  line-height: 1.3;
+  padding: 6px 14px;
+
+  &--market {
+    border-right: 1px solid rgba($color-text-light, 0.2);
+    padding-right: 18px;
+
+    @include sp {
+      border-right: 0;
+      border-bottom: 1px solid $color-border-dark;
+      padding: 0 0 14px;
+      width: 100%;
+    }
+
+    @at-root .is-active #{$root}--market{
+      border-right: 1px solid rgba($color-text-main, 0.2);
+    }
+    .en {
+      @include crimsonText;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+
+      @include sp {
+        font-size: 15px;
+      }
+    }
+
+    .sub {
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      opacity: 0.75;
+
+      @include sp {
+        font-size: 10px;
+        margin-top: 2px;
+      }
+    }
+  }
+
+  &--reserve {
+    font-size: 13px;
+    font-weight: 500;
+
+    @include sp {
+      font-size: 15px;
+      padding-top: 4px;
+    }
+  }
+}

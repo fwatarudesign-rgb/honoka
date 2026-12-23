@@ -1,0 +1,31 @@
+// カラーパレット
+$color-bg-base: #F2EBEB;       // 生成り・オフホワイト
+$color-bg-white: #ffffff;
+$color-bg-dark: #281919;        // デザインカンプの深みのあるダークブラウン
+$color-accent-green: #5d6e53;   // オリーブグリーン
+$color-accent-leaf: #84C851;    // 農園・アクセントグリーン
+$color-accent-leaf2: #599C26;    // 農園・アクセントグリーン
+$color-accent-leaf3: #417E11;    // 農園・アクセントグリーン
+$color-accent-terracotta: #c46d53;
+
+$color-text-main: #3a3532;
+$color-text-muted: #6e665f;
+$color-text-light: #ffffff;
+$color-border: #e5dfd5;
+$color-border-dark: rgba(255, 255, 255, 0.25);
+
+// フォントファミリー
+$font-serif: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP",  serif;
+$font-sans: "Yu Gothic","Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+
+// レイアウト幅・ブレークポイント
+$container-max: 1280px;
+$breakpoint-sp: 767px;
+$breakpoint-sp: 767px;
+
+// z-index 管理
+$z-hero-copy: 20;
+$z-hero-logo: 25;
+$z-header: 100;
+$z-nav-drawer: 150;
+$z-hamburger: 200;

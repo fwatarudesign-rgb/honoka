@@ -1,0 +1,38 @@
+@use "../foundation/variables" as *;
+@use "../foundation/mixins" as *;
+
+.c-section-header {
+  display: flex;
+  flex-direction: column;
+
+  &--center {
+    text-align: center;
+    align-items: center;
+  }
+
+  &__ja {
+    order: 1;
+    font-family: $font-serif;
+    font-size: 28px;
+    font-weight: 500;
+    line-height: 1.8;
+    letter-spacing: 0.15em;
+
+    @include sp {
+      margin-right: -20px;
+      font-size: 22px;
+      line-height: 1.8;
+    }
+  }
+
+  &__en {
+    order: 2;
+    margin-top: 18px;
+    @include crimsonText;
+    font-size: 20px;
+    letter-spacing: 0.2em;
+    @include sp {
+      font-size: 18px;
+    }
+  }
+}

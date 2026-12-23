@@ -1,0 +1,32 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Text:wght@600&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+body {
+  background-color: $color-bg-white;
+  color: $color-text-main;
+  font-family: $font-sans;
+  font-size: 15px;
+  line-height: 1.85;
+  letter-spacing: 0.04em;
+
+  @include sp {
+    font-size: 14px;
+    line-height: 1.8;
+    overflow-x: hidden;
+  }
+}
+main{
+  @include sp {
+    overflow: hidden;
+  }
+}
+
+a {
+  transition: opacity 0.25s ease, color 0.25s ease, background-color 0.25s ease;
+
+  &:hover {
+    opacity: 0.78;
+  }
+}

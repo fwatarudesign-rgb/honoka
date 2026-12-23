@@ -1,0 +1,378 @@
+@use "../foundation/variables" as *;
+@use "../foundation/mixins" as *;
+
+.p-hero {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  max-height: 860px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: $color-text-light;
+  overflow: hidden;
+
+  @include sp {
+    min-height: 100vh;
+    min-height: 100svh;
+    max-height: none;
+  }
+
+  &__slider {
+    --slide-duration: 1800ms; // JS側から上書きされる切り替え時間
+    width: 105%;
+    height: 105%;
+    position: absolute;
+    top: -2.5%;
+    right: -2.5%;
+    bottom: -2.5%;
+    left: -2.5%;
+    z-index: 1;
+;
+  }
+
+  &__slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    z-index: 1;
+    transition:
+      opacity var(--slide-duration) ease-in-out,
+      visibility var(--slide-duration) ease-in-out;
+    picture{
+      width: 100%;
+      height: 100%;
+    }
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba($color-bg-dark, 0.35),
+        rgba($color-bg-dark, 0.45)
+      );
+      z-index: 2;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.06);
+      transition: transform 8000ms ease-out;
+    }
+    
+    &.is-active {
+      opacity: 1;
+      visibility: visible;
+      z-index: 2;
+
+      img {
+        transform: scale(1);
+      }
+    }
+    &.is-prev {
+      opacity: 0;
+      visibility: visible;
+      z-index: 1;
+    }
+  }
+  &__light-leak {
+    position: absolute;
+    inset: -15%;
+    z-index: 5;
+    pointer-events: none;
+    mix-blend-mode: screen;
+    opacity: 0;
+    visibility: hidden;
+
+    &.is-flashing {
+      opacity: 1;
+      visibility: visible;
+
+      .p-hero__leak-orb--1 {
+        animation: leakDriftA var(--slide-duration) ease-in-out 1 forwards;
+      }
+
+      .p-hero__leak-orb--2 {
+        animation: leakDriftB var(--slide-duration) ease-in-out 1 forwards;
+      }
+
+      .p-hero__leak-orb--3 {
+        animation: leakPulse var(--slide-duration) ease-in-out 1 forwards;
+      }
+    }
+  }
+  &__leak-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(62px);
+    opacity: 0;
+    will-change: transform, opacity;
+
+    // 左上から差し込むやさしい陽だまり
+    &--1 {
+      top: -5%;
+      left: -8%;
+      width: 55vw;
+      height: 55vw;
+      max-width: 680px;
+      max-height: 680px;
+      background: radial-gradient(
+        circle,
+        rgba(255, 226, 172, 0.55) 0%,
+        rgba(255, 194, 128, 0.22) 45%,
+        transparent 72%
+      );
+    }
+
+    // 右下からふんわり漂う暖色のもや
+    &--2 {
+      bottom: 5%;
+      right: 5%;
+      width: 50vw;
+      height: 50vw;
+      max-width: 620px;
+      max-height: 620px;
+      background: radial-gradient(
+        circle,
+        rgba(255, 244, 214, 0.5) 0%,
+        rgba(235, 175, 120, 0.2) 48%,
+        transparent 74%
+      );
+    }
+
+    // 中央付近でぽわっと呼吸する淡い光
+    &--3 {
+      top: 33%;
+      left: 40%;
+      width: 38vw;
+      height: 38vw;
+      max-width: 460px;
+      max-height: 460px;
+      background: radial-gradient(
+        circle,
+        rgba(255, 248, 230, 0.45) 0%,
+        rgba(255, 215, 155, 0.14) 55%,
+        transparent 75%
+      );
+    }
+  }
+  &__copy {
+    width: 100%;
+    position: relative;
+    z-index: $z-hero-copy;
+    text-align: center;
+    padding: 120px 24px 60px;
+    @include sp {
+      padding: 20px 24px 70px;
+    }
+  }
+
+  &__catch {
+    writing-mode: vertical-rl;
+    display: inline-block;
+    margin-inline: auto;
+    font-family: $font-serif;
+    font-size: 38px;
+    font-weight: 400;
+    line-height: 1.7;
+    text-align: left;
+    letter-spacing: 0.24em;
+    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
+    @include sp {
+      font-size: 32px;
+    }
+  }
+
+  &__h1 {
+    margin: 20px auto 0;
+    font-family: $font-serif;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.6;
+    letter-spacing: 0.06em;
+    @include anySize(960px){
+      max-width: 30%;
+    }
+    @include sp {
+      max-width: 100%;
+      font-size: 13px;
+    }
+  }
+
+  &__lead {
+    margin-top: 10px;
+    font-size: 12px;
+    line-height: 1.75;
+    opacity: 0.9;
+
+    @include sp {
+      display: none;
+    }
+  }
+
+  &__logo {
+    width: 100%;
+    height: 389px;
+    max-width: 1280px;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    z-index: $z-hero-logo;
+    padding: 28px 44px 24px 36px;
+    &::before{
+      content: '';
+      width: 580px;
+      height: 389px;
+      display: block;
+      position: absolute;
+      left: -120px;
+      bottom: 0;
+      background: url(../images/top/wave_hero_logo_pc.svg) no-repeat bottom -1px left;
+      background-size: contain;
+      @include wide {
+        left: 0;
+      }
+      @include sp {
+        width: 330px;
+        height: 213px;
+        left: 0;
+        background: url(../images/top/wave_hero_logo_sp.svg) no-repeat bottom -1px left;
+
+      }
+    }
+    @include sp {
+      padding: 20px 32px 18px 24px;
+    }
+
+    img {
+      width: 110px;
+      height: auto;
+      position: absolute;
+      top: 190px;
+      left: 85px;
+      @include wide {
+        left: 205px;
+      }
+      @include sp {
+        width: 112px;
+        top: 210px;
+        left: 30px;
+      }
+    }
+  }
+  &::before{
+    content: '';
+    width: 580px;
+    height: 380px;
+    display: block;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+  }
+  &__wave{
+    width: 100%;
+    height: 135%;
+    position: absolute;
+    inset: 0;
+    transform:rotate(38deg);
+    z-index: 1;
+    &--1{
+      width: 200%;
+      height: 400px;
+      position: absolute;
+      z-index: 1;
+      background: rgba(255,255,255,.05);
+      clip-path: url(../../index.html#pin-clip);
+      clip-path: path("M1792.05 4.03197C1831.83 -1.89883 1872.01 -1.09514 1908.67 5.18431H1908.52C1948.4 11.9498 1982.19 24.7604 2007.51 41.3083C2007.97 41.5748 2008.43 41.8407 2008.89 42.1052C2034.2 56.543 2065 67.5745 2098.74 74.4617C2102.08 75.1397 2105.46 75.7814 2108.88 76.3835C2132.66 80.5688 2156.74 82.5958 2180.43 82.6618C2204.86 82.7238 2229.72 80.7026 2254.27 76.3826C2258.01 75.7233 2261.71 75.0185 2265.36 74.2683C2298.43 67.4301 2328.65 56.6012 2353.59 42.4851C2354.28 42.0912 2354.97 41.6959 2355.66 41.2976C2380.94 24.776 2414.67 11.9816 2454.48 5.21068C2454.53 5.20084 2454.59 5.19119 2454.65 5.18138C2455.05 5.11331 2455.45 5.04411 2455.85 4.97728C2474.97 1.78145 2495.03 0.0719249 2515.47 0.026106C2536.56 -0.0303117 2557.26 1.68686 2576.96 4.98118C2577.31 5.04044 2577.67 5.10065 2578.03 5.16087C2578.12 5.17743 2578.22 5.19404 2578.32 5.21068C2618.12 11.9818 2651.86 24.7764 2677.14 41.2986C2704.2 57.0481 2738.55 69.3469 2778.53 76.3826C2868.31 92.1856 2962.35 77.2171 3023.9 42.1052V514.162H0V42.0788C61.5501 77.1906 155.596 92.1592 245.379 76.3562C285.352 69.3203 319.71 57.0214 346.771 41.2712C373.567 23.7601 409.858 10.4346 452.806 4.03197C492.589 -1.89883 532.765 -1.09514 569.424 5.18431H569.277C609.154 11.9498 642.95 24.7604 668.266 41.3083C668.724 41.5748 669.184 41.8407 669.646 42.1052C694.956 56.543 725.76 67.5745 759.502 74.4617C762.839 75.1397 766.219 75.7814 769.64 76.3835C793.418 80.5688 817.496 82.5958 841.189 82.6618C865.619 82.7238 890.482 80.7026 915.025 76.3826C918.771 75.7233 922.468 75.0185 926.113 74.2683C959.187 67.4301 989.404 56.6012 1014.35 42.4851C1015.04 42.0912 1015.73 41.6959 1016.42 41.2976C1041.7 24.776 1075.43 11.9816 1115.23 5.21068C1115.29 5.20084 1115.35 5.19119 1115.41 5.18138C1115.81 5.11331 1116.21 5.04411 1116.61 4.97728C1135.73 1.78145 1155.78 0.0719249 1176.23 0.026106C1197.32 -0.0303117 1218.02 1.68686 1237.72 4.98118C1238.07 5.04044 1238.43 5.10065 1238.79 5.16087C1238.88 5.17743 1238.98 5.19404 1239.08 5.21068C1278.88 11.9818 1312.61 24.7764 1337.89 41.2986C1338.87 41.8681 1339.86 42.4315 1340.86 42.9919C1402.43 77.4487 1495.62 92.0215 1584.62 76.3562C1624.59 69.3203 1658.95 57.0214 1686.01 41.2712C1712.81 23.7601 1749.1 10.4346 1792.05 4.03197Z");
+      backdrop-filter: blur(20px);
+
+      left: -10%;
+      bottom: -10%;
+
+      animation: heroWave 30s linear infinite;
+      @include sp {
+        width: 400%;
+        left: -20px;
+        bottom: 170px;
+        animation: heroWave 20s linear infinite;
+      }
+    }
+    &--2{
+      width: 200%;
+      height: 530px;
+      position: absolute;
+      z-index: 1;
+      background: rgba(255,255,255,.05);
+      clip-path: path("M1231.86 510.13C1192.07 516.061 1151.9 515.257 1115.24 508.978L1115.38 508.978C1075.51 502.212 1041.71 489.402 1016.4 472.854C1015.94 472.587 1015.48 472.321 1015.02 472.057C989.707 457.619 958.902 446.587 925.16 439.7C921.823 439.022 918.443 438.38 915.022 437.778C891.244 433.593 867.166 431.566 843.473 431.5C819.043 431.438 794.18 433.459 769.637 437.779C765.891 438.439 762.194 439.143 758.549 439.894C725.475 446.732 695.258 457.561 670.314 471.677C669.621 472.071 668.93 472.466 668.246 472.864C642.964 489.386 609.23 502.18 569.429 508.951C569.371 508.961 569.314 508.971 569.257 508.981C568.855 509.049 568.453 509.118 568.051 509.185C548.934 512.38 528.877 514.09 508.434 514.136C487.343 514.192 466.646 512.475 446.946 509.181C446.59 509.121 446.233 509.061 445.877 509.001C445.78 508.984 445.682 508.968 445.585 508.951C405.783 502.18 372.049 489.385 346.768 472.863C319.707 457.114 285.35 444.815 245.379 437.779C155.596 421.976 61.5501 436.945 3.68095e-06 472.057L4.49495e-05 -2.02175e-05L3023.9 0.000244141L3023.9 472.083C2962.35 436.972 2868.31 422.003 2778.53 437.806C2738.55 444.842 2704.19 457.141 2677.13 472.891C2650.34 490.402 2614.05 503.728 2571.1 510.13C2531.32 516.061 2491.14 515.257 2454.48 508.978L2454.63 508.978C2414.75 502.212 2380.95 489.402 2355.64 472.854C2355.18 472.587 2354.72 472.321 2354.26 472.057C2328.95 457.619 2298.14 446.588 2264.4 439.7C2261.07 439.022 2257.69 438.381 2254.26 437.779C2230.49 433.593 2206.41 431.566 2182.71 431.5C2158.29 431.438 2133.42 433.459 2108.88 437.779C2105.13 438.439 2101.44 439.144 2097.79 439.894C2064.72 446.732 2034.5 457.561 2009.56 471.677C2008.86 472.071 2008.17 472.466 2007.49 472.864C1982.21 489.386 1948.47 502.18 1908.67 508.951C1908.61 508.961 1908.56 508.971 1908.5 508.981C1908.1 509.049 1907.7 509.118 1907.29 509.185C1888.18 512.381 1868.12 514.09 1847.68 514.136C1826.58 514.192 1805.89 512.475 1786.19 509.181C1785.83 509.122 1785.47 509.061 1785.12 509.001C1785.02 508.985 1784.92 508.968 1784.83 508.951C1745.02 502.18 1711.29 489.386 1686.01 472.863C1685.03 472.294 1684.04 471.73 1683.04 471.17C1621.47 436.713 1528.28 422.14 1439.28 437.806C1399.31 444.842 1364.95 457.141 1337.89 472.891C1311.1 490.402 1274.8 503.727 1231.86 510.13Z");
+      backdrop-filter: blur(20px);
+      right: -55%;
+      top: -45%;
+      animation: heroWave 30s linear infinite reverse;
+      @include sp {
+        width: 400%;
+        right: -500px;
+        top: -300px;
+      }
+    }
+  }
+}
+
+@keyframes leakDriftA {
+  0% {
+    opacity: 0;
+    transform: translate3d(-4%, -3%, 0) scale(0.88);
+  }
+  45% {
+    opacity: 0.9;
+    transform: translate3d(5%, 4%, 0) scale(1.14);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-2%, 6%, 0) scale(0.92);
+  }
+}
+
+@keyframes leakDriftB {
+  0% {
+    opacity: 0;
+    transform: translate3d(4%, 3%, 0) scale(1.08);
+  }
+  45% {
+    opacity: 0.85;
+    transform: translate3d(-6%, -4%, 0) scale(0.86);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(3%, -2%, 0) scale(1.05);
+  }
+}
+
+@keyframes leakPulse {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.85);
+  }
+  45% {
+    opacity: 0.8;
+    transform: translate3d(-3%, 3%, 0) scale(1.16);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(2%, -2%, 0) scale(0.95);
+  }
+}
+
+
+@keyframes heroWave{
+  0%{
+    transform: translateX(0);
+  }
+  100%{
+    transform: translateX(-666px);
+  }
+}

@@ -1,0 +1,42 @@
+@use "variables" as *;
+
+@mixin sp {
+  @media screen and (max-width: #{$breakpoint-sp}) {
+    @content;
+  }
+}
+
+@mixin pc {
+  @media screen and (min-width: #{$breakpoint-sp + 1px}) {
+    @content;
+  }
+}
+
+@mixin wide {
+  @media screen and (min-width: #{$container-max + 1px}) {
+    @content;
+  }
+}
+
+@mixin anySize ($size: 720px){
+  @media screen and (max-width: $size) {
+    @content;
+  }
+}
+
+@mixin container($max-width: $container-max) {
+  width: 100%;
+  max-width: $max-width;
+  margin-inline: auto;
+  padding-inline: 24px;
+
+  @include sp {
+    padding-inline: 20px;
+  }
+}
+
+@mixin crimsonText{
+  font-family: "Crimson Text", serif;
+  font-weight: 700;
+  font-style: normal;
+}
